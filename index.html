@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Class 6 Digital Test</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div>
+          <p class="eyebrow">Class 6 Digital Test</p>
+          <h1>Computer Science</h1>
+          <p class="chapter" id="chapter-title">Chapter: Computer Technology Overview</p>
+        </div>
+        <div class="student-card" id="student-card">
+          <p><strong>Name:</strong> <span id="student-name-display">Student</span></p>
+          <p><strong>Roll:</strong> <span id="student-roll-display">-</span></p>
+        </div>
+      </header>
+
+      <nav class="section-nav" aria-label="Section menu">
+        <button class="nav-btn active" data-target="start">Start</button>
+        <button class="nav-btn" data-target="chapter">Chapter</button>
+        <button class="nav-btn" data-target="mcq">MCQ</button>
+        <button class="nav-btn" data-target="fullform">Full Form</button>
+        <button class="nav-btn" data-target="shortanswer">Short Answer</button>
+        <button class="nav-btn" data-target="notes">Short Notes</button>
+        <button class="nav-btn" data-target="quiz">Quiz Round</button>
+        <button class="nav-btn" data-target="game">Game</button>
+        <button class="nav-btn" data-target="result">Result</button>
+      </nav>
+
+      <main>
+        <section id="start-screen" class="screen active">
+          <h2>Welcome, young learners!</h2>
+          <p>Enter your details and begin the test.</p>
+
+          <label for="student-name">Name</label>
+          <input id="student-name" type="text" placeholder="Enter your name" />
+
+          <label for="student-roll">Roll Number</label>
+          <input id="student-roll" type="text" placeholder="Enter your roll number" />
+
+          <p id="start-error" class="error-message" aria-live="polite"></p>
+          <button id="start-btn" class="primary-btn">Start Test</button>
+        </section>
+
+        <section id="chapter-screen" class="screen">
+          <h2>Select a Chapter</h2>
+          <p>Pick a chapter to practice and then continue to the quiz.</p>
+          <div class="chapter-grid" id="chapter-grid"></div>
+          <p class="selected-chapter">Selected chapter: <strong id="selected-chapter-name">Computer Technology Overview</strong></p>
+          <p id="chapter-error" class="error-message" aria-live="polite"></p>
+          <button id="continue-chapter-btn" class="primary-btn">Continue to Quiz</button>
+        </section>
+
+        <section id="mcq-section" class="screen">
+          <h2>MCQ Section</h2>
+          <p>Choose the best answer for each question.</p>
+
+          <div class="question-card" id="mcq-question-card">
+            <p class="question-number" id="mcq-question-number">Question 1 of 3</p>
+            <h3 id="mcq-question">Question will appear here</h3>
+
+            <div id="mcq-options"></div>
+            <p id="mcq-feedback" class="feedback-message" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section id="full-form-section" class="screen">
+          <h2>Full Form Section</h2>
+          <p>Type the full form of each computer abbreviation.</p>
+
+          <div class="question-card" id="full-form-question-card">
+            <p class="question-number" id="full-form-question-number">Question 1 of 5</p>
+            <h3 id="full-form-abbreviation">CPU</h3>
+
+            <label for="full-form-answer">Type the full form</label>
+            <input id="full-form-answer" type="text" placeholder="Enter the full form" />
+
+            <p id="full-form-feedback" class="feedback-message" aria-live="polite"></p>
+            <button id="submit-full-form-btn" class="primary-btn">Submit Answer</button>
+          </div>
+        </section>
+
+        <section id="short-answer-section" class="screen">
+          <h2>Short Answer Section</h2>
+          <p>Write a short answer in 2 to 3 lines for each question.</p>
+
+          <div class="question-card" id="short-answer-question-card">
+            <p class="question-number" id="short-answer-question-number">Question 1 of 3</p>
+            <h3 id="short-answer-question">What is an operating system?</h3>
+
+            <label for="short-answer-input">Type your answer</label>
+            <textarea id="short-answer-input" rows="4" placeholder="Write your answer here"></textarea>
+
+            <p id="short-answer-feedback" class="feedback-message" aria-live="polite"></p>
+            <button id="submit-short-answer-btn" class="primary-btn">Submit Answer</button>
+          </div>
+        </section>
+
+        <section id="short-notes-section" class="screen">
+          <h2>Short Notes Section</h2>
+          <p>Read the revision notes carefully before the quiz round.</p>
+
+          <div class="question-card">
+            <p class="question-number" id="notes-number">Note 1 of 3</p>
+            <h3 id="notes-title">Title</h3>
+            <p id="notes-text">Notes will appear here.</p>
+            <button id="got-it-notes-btn" class="primary-btn">Next Note</button>
+          </div>
+        </section>
+
+        <section id="quiz-round-section" class="screen">
+          <h2>Quiz Round</h2>
+          <p>Answer quickly! You have 10 seconds for each question.</p>
+
+          <div class="question-card" id="quiz-question-card">
+            <p class="question-number" id="quiz-question-number">Question 1 of 5</p>
+            <p id="quiz-timer" class="quiz-timer">Time left: 10</p>
+            <h3 id="quiz-question">Question will appear here</h3>
+
+            <div id="quiz-options"></div>
+            <p id="quiz-feedback" class="feedback-message" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section id="game-section" class="screen">
+          <h2>Fun Matching Game</h2>
+          <p>Match the terms with the correct meanings for your chapter.</p>
+
+          <div class="question-card">
+            <div id="game-board" class="game-board"></div>
+            <p id="game-feedback" class="feedback-message" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section id="result-section" class="screen">
+          <h2>Result Screen</h2>
+          <p>Great work! Here is your summary.</p>
+
+          <div class="question-card">
+            <h3>Student Details</h3>
+            <p><strong>Name:</strong> <span id="result-name">Student</span></p>
+            <p><strong>Roll Number:</strong> <span id="result-roll">-</span></p>
+            <p><strong>Chapter:</strong> <span id="result-chapter">-</span></p>
+
+            <h3>Score Breakdown</h3>
+            <table class="score-table">
+              <thead>
+                <tr>
+                  <th>Section</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>MCQ</td>
+                  <td id="result-mcq">0/0</td>
+                </tr>
+                <tr>
+                  <td>Full Form</td>
+                  <td id="result-fullform">0/0</td>
+                </tr>
+                <tr>
+                  <td>Short Answer</td>
+                  <td id="result-shortanswer">0/0</td>
+                </tr>
+                <tr>
+                  <td>Quiz</td>
+                  <td id="result-quiz">0/0</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 id="result-total">Total Score: 0/0</h3>
+            <p id="result-percentage">Percentage: 0%</p>
+            <p id="result-message" class="feedback-message">Keep learning!</p>
+
+            <button id="restart-btn" class="primary-btn">Try Again</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
